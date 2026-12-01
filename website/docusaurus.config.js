@@ -1,8 +1,8 @@
 // @ts-check
 // Docusaurus site for content/, read in place: one docs plugin over the repository root that includes only the pages
 // listed in pages.cjs, so nothing is copied, relative links between the files work as they do on GitHub, and "Edit
-// this page" opens the real source. devcenter/ is not published here; it goes to Altium Developer Center (see
-// devcenter/README.md), and scripts/devcenter-check.mjs checks its links into this site.
+// this page" opens the real source. scripts/devcenter-check.mjs checks the links the Altium Developer Center pages make
+// into this site (DEVELOPER_CENTER_INBOUND in pages.cjs).
 // The look (CSS, fonts, logo, "View as Markdown", the search UI) is the theme shared with the other Altium developer
 // sites, https://github.com/AltiumDeveloper/docusaurus-theme (installed from its GitHub Release tarball; to update,
 // change the version in the package.json URL); search ranking (src/search/engine.mjs) is this site's.
@@ -35,7 +35,7 @@ const config = {
   organizationName: 'AltiumDeveloper',
   projectName: 'platform-mcp-docs',
   favicon: 'img/favicon.svg',
-  // Directory URLs (/setup/), the form the Developer Center pages link to.
+  // Directory URLs (/security/), the form the Developer Center pages link to.
   trailingSlash: true,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',

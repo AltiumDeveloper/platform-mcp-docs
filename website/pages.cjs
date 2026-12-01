@@ -6,18 +6,35 @@
 // Titles come from each file's `# H1`; everything else Docusaurus needs is here and injected at build time
 // (`frontMatterFor` → markdown.parseFrontMatter in docusaurus.config.js).
 //
-// Page URLs never change once published: the Developer Center pages (devcenter/) link to them by absolute URL, and
-// test/site.test.mjs pins the list.
+// Page URLs never change once published: the Developer Center pages link to them by absolute URL
+// (DEVELOPER_CENTER_INBOUND), and test/site.test.mjs pins the list.
 const path = require('node:path');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 
-// Altium Developer Center. The pages built from devcenter/ (see devcenter/README.md) are not linked yet: add their
-// URLs here (and the sidebar links and page links listed in docs/OPEN-ISSUES.md) once they are published.
+// Altium Developer Center, and its two pages about this server: the overview (what it is, what it can and cannot do)
+// and the Quick Start (requirements, connecting Claude, Claude Code, VS Code and other clients, signing in, choosing a
+// workspace, the first prompts, updates). They are maintained on the
+// portal, not in this repository; the reference links to them rather than repeating them, and a test checks that every
+// Developer Center link in content/ is one of these. The portal renders the Quick Start without heading anchors, so
+// link the pages, never a #fragment.
 const DEVELOPER_CENTER = {
   home: 'https://developer.altium.com/',
   docs: 'https://www.altium.com/documentation/altium-developer-center',
+  overview: 'https://www.altium.com/documentation/altium-developer-center/altium-365/mcp',
+  quickStart: 'https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp',
 };
+
+// The links the two Developer Center pages make into this site, as published on December 1, 2026. Those pages live on
+// the portal, so a page moved or a heading renamed here would break them silently: scripts/devcenter-check.mjs checks
+// that each still resolves to a built page and, for a #fragment, to a heading on it. When the portal pages change,
+// update this list from them.
+const DEVELOPER_CENTER_INBOUND = [
+  // overview
+  '/', '/how-it-works/', '/security/', '/tools/',
+  // Quick Start
+  '/security/#restricting-a-connection-to-one-workspace', '/troubleshooting/', '/sample-prompts/', '/changelog/',
+];
 
 // The sidebar sections, in sidebar order. The home page is a single link; the others are small-caps headings over
 // their pages. `kind` is the search kind (src/search/engine.mjs KINDS). Page `file`s are repository-relative; `route`
@@ -38,7 +55,8 @@ const SECTIONS = [
     label: 'Get started',
     kind: 'guide',
     pages: [
-      { file: 'content/setup.md', route: '/setup/', label: 'Getting started', description: 'Requirements, connecting Claude, Claude Code or VS Code, signing in, and choosing a workspace.' },
+      { href: DEVELOPER_CENTER.overview, label: 'About the server' },
+      { href: DEVELOPER_CENTER.quickStart, label: 'Quick start' },
       { file: 'content/sample-prompts.md', route: '/sample-prompts/', label: 'Try it now', description: 'Prompts to try on a project in your workspace: overview, connectivity, changes, variants and comments.' },
     ],
   },
@@ -98,4 +116,4 @@ function frontMatterFor(filePath) {
   return { slug: page.route, sidebar_label: page.label, description: page.description };
 }
 
-module.exports = { REPO_ROOT, DEVELOPER_CENTER, SECTIONS, docId, allPages, frontMatterFor };
+module.exports = { REPO_ROOT, DEVELOPER_CENTER, DEVELOPER_CENTER_INBOUND, SECTIONS, docId, allPages, frontMatterFor };

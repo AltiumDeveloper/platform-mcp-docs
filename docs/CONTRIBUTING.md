@@ -5,8 +5,8 @@ each kind of content goes, and each folder's README has the rules for that folde
 
 ## In short
 
-- **Introduction and quick start** are in [`devcenter/`](../devcenter/) and are published on Altium Developer Center.
-  Keep them stable and link to the reference site by absolute URL.
+- **Introduction and quick start** are the [overview](https://www.altium.com/documentation/altium-developer-center/altium-365/mcp) and the [Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp) on Altium Developer
+  Center, maintained on the portal. Link to them; don't repeat them here.
 - **Everything else** is in [`content/`](../content/) and is published on the reference site. A new page is listed
   in [`website/pages.cjs`](../website/pages.cjs).
 - **Page URLs never change**, because the Developer Center pages link to them.
@@ -19,7 +19,8 @@ To preview and check your change, see [`website/`](../website/README.md).
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/) where practical (`docs(tools): …`, `fix(website): …`).
 - A PR is ready when `npm test` and `npm run build` pass. CI runs both.
-- If you change a Developer Center page, say so in the PR description, so it gets republished.
+- If a change moves or renames a page or heading the Developer Center pages link to (`DEVELOPER_CENTER_INBOUND` in
+  `website/pages.cjs`), say so in the PR description: the portal pages need updating too.
 
 ## Reporting problems
 

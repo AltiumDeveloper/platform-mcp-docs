@@ -1,23 +1,23 @@
-// Unit tests for the site scripts: page URLs (pages.cjs), Markdown helpers, search ranking and the Developer Center
-// page checks. Run with `npm test`.
+// Unit tests for the site scripts: page URLs (pages.cjs), Markdown helpers, search ranking and the links to and from
+// the Altium Developer Center pages. Run with `npm test`.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import test from 'node:test';
-import { contentProblems, devcenterPages, linkProblem } from '../scripts/devcenter-check.mjs';
+import { linkProblem } from '../scripts/devcenter-check.mjs';
 import { absoluteLinks, pageSections, pageTitle, readPages } from '../scripts/lib/markdown.mjs';
 import { buildIndex } from '../scripts/search-index.mjs';
 import { NOT_IN_SNAPSHOT, SNAPSHOT, readJson } from '../scripts/lib/tools.mjs';
 import { loadIndex, search } from '../src/search/engine.mjs';
 
 const require = createRequire(import.meta.url);
-const { DEVELOPER_CENTER, SECTIONS, allPages } = require('../pages.cjs');
+const { DEVELOPER_CENTER, DEVELOPER_CENTER_INBOUND, SECTIONS, allPages } = require('../pages.cjs');
 
 // The published page URLs. The Developer Center pages link to them by absolute URL, so they must not move: add to the
 // list, never change or remove an entry.
 const PUBLISHED_ROUTES = [
   '/',
-  '/setup/', '/sample-prompts/', '/working-with-the-llm/',
+  '/sample-prompts/', '/working-with-the-llm/',
   '/how-it-works/', '/security/', '/troubleshooting/', '/glossary/', '/changelog/',
   '/tools/', '/tools/platform/', '/tools/design/', '/tools/schematic/', '/tools/collaboration/',
 ];
@@ -40,12 +40,13 @@ test('every page icon has its rule', () => {
 test('links to Developer Center use the URLs in pages.cjs', async () => {
   const known = new Set(Object.values(DEVELOPER_CENTER));
   const sidebar = SECTIONS.flatMap((section) => section.pages).filter((page) => page.href).map((page) => page.href);
-  const sources = [
-    ...(await readPages()).map((page) => page.text),
-    ...devcenterPages().map((file) => readFileSync(file, 'utf8')),
-  ];
+  const sources = (await readPages()).map((page) => page.text);
   const linked = sources.flatMap((text) => [...text.matchAll(/https:\/\/www\.altium\.com\/documentation\/altium-developer-center[^\s)>"]*/g)].map((m) => m[0]));
-  for (const url of [...sidebar, ...linked]) assert.ok(known.has(url), `${url} is not one of DEVELOPER_CENTER in pages.cjs`);
+  for (const url of [...sidebar, ...linked]) {
+    // The portal renders the Quick Start without heading anchors: link the page, not a #fragment.
+    assert.ok(!url.includes('#'), `${url}: the Developer Center pages have no heading anchors to link`);
+    assert.ok(known.has(url), `${url} is not one of DEVELOPER_CENTER in pages.cjs`);
+  }
 });
 
 test('pageSections: ## and ### sections with Docusaurus anchors, code left out', () => {
@@ -65,15 +66,15 @@ test('pageTitle: the first H1 outside code', () => {
 
 test('absoluteLinks: page links become Markdown-twin URLs, other links and code stay', async () => {
   const pages = await readPages();
-  const setup = pages.find((p) => p.route === '/setup/');
+  const setup = pages.find((p) => p.route === '/sample-prompts/');
   const site = 'https://example.test/site';
   const text = [
     '[a](./tools/schematic.md#a365_schematic_script_run) [b](#requirements) [c](/glossary/) [d](https://x.test/y)',
     '<a href="#requirements">e</a> `[f](./security.md)`', '```', '[g](./security.md)', '```',
   ].join('\n');
   assert.equal(absoluteLinks(text, setup, pages, site), [
-    `[a](${site}/tools/schematic.md#a365_schematic_script_run) [b](${site}/setup.md#requirements) [c](${site}/glossary.md) [d](https://x.test/y)`,
-    `<a href="${site}/setup.md#requirements">e</a> \`[f](./security.md)\``, '```', '[g](./security.md)', '```',
+    `[a](${site}/tools/schematic.md#a365_schematic_script_run) [b](${site}/sample-prompts.md#requirements) [c](${site}/glossary.md) [d](https://x.test/y)`,
+    `<a href="${site}/sample-prompts.md#requirements">e</a> \`[f](./security.md)\``, '```', '[g](./security.md)', '```',
   ].join('\n'));
 });
 
@@ -82,8 +83,6 @@ const EXPECTED = [
   ['a365_schematic_script_run', 'a365_schematic_script_run'],
   ['a365_design_projectvariant_list', 'a365_design_projectvariant_list'],
   ['a365_schematic_object_highlight', 'a365_schematic_object_highlight'],
-  ['claude code', 'Getting started'],
-  ['vs code', 'Getting started'],
   ['what changed', 'Comparing revisions and variants'],
   ['diff', 'Comparing revisions and variants'],
   ['screenshot', 'Schematic images'],
@@ -102,23 +101,19 @@ test('search: the expected page ranks in the top three', async () => {
   }
 });
 
-test('devcenter check: content rules', () => {
-  assert.deepEqual(contentProblems('# Title\n\nText with `<b>` in code and <https://x.test/>.\n'), []);
-  assert.deepEqual(contentProblems('---\ntitle: x\n---\n# T\n'), ['front matter']);
-  assert.deepEqual(contentProblems('Text <div>x</div>\n'), ['no `# H1` title', 'HTML or JSX <div']);
+test('devcenter check: a link from the Developer Center must resolve, with its anchor', () => {
+  const built = { 'tools/index.html': '<h2 id="naming">Naming</h2>' };
+  const options = { readPage: (file) => built[file] ?? null };
+  assert.equal(linkProblem('/tools/', options), null);
+  assert.equal(linkProblem('/tools/#naming', options), null);
+  assert.match(linkProblem('/tools/#gone', options), /no heading #gone/);
+  assert.match(linkProblem('/tools', options), /trailing slash/);
+  assert.match(linkProblem('/missing/', options), /no page/);
 });
 
-test('devcenter check: links into the site must resolve, with their anchors', () => {
-  const siteUrl = 'https://docs.example.test/platform-mcp-docs';
-  const built = { 'tools/index.html': '<h2 id="naming">Naming</h2>' };
-  const options = { siteUrl, pageDir: '/nowhere', readPage: (file) => built[file] ?? null };
-  assert.equal(linkProblem(`${siteUrl}/tools/`, options), null);
-  assert.equal(linkProblem(`${siteUrl}/tools/#naming`, options), null);
-  assert.match(linkProblem(`${siteUrl}/tools/#gone`, options), /no heading #gone/);
-  assert.match(linkProblem(`${siteUrl}/tools`, options), /trailing-slash/);
-  assert.match(linkProblem(`${siteUrl}/missing/`, options), /no page/);
-  assert.equal(linkProblem('https://claude.ai/download', options), null);
-  assert.match(linkProblem('../content/setup.md', options), /absolute URL/);
+test('every link from the Developer Center pages is to a published page', () => {
+  const routes = new Set(allPages().map((page) => page.route));
+  for (const path of DEVELOPER_CENTER_INBOUND) assert.ok(routes.has(path.split('#')[0]), `${path} is not a published page`);
 });
 
 test('search: every tool-page record has its tool group, and the filter keeps only that group', async () => {

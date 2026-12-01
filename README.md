@@ -9,7 +9,7 @@ The documentation is published in two places, like the other Altium developer pr
 
 | Where | What | Source |
 | --- | --- | --- |
-| [Altium Developer Center](https://www.altium.com/documentation/altium-developer-center) | The stable introduction and the Quick Start Guide | [`devcenter/`](devcenter/) |
+| Altium Developer Center: [overview](https://www.altium.com/documentation/altium-developer-center/altium-365/mcp) and [Quick Start Guide](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp) | The introduction, requirements, connecting Claude and the first prompts | Maintained on the portal |
 | **<https://docs.developer.altium.com/platform-mcp-docs/>** | The reference: every tool, sample prompts, guides, troubleshooting, with site search and [`llms.txt`](https://docs.developer.altium.com/platform-mcp-docs/llms.txt) | [`content/`](content/), built by [`website/`](website/) |
 
 ## Where things are
