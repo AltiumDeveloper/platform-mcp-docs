@@ -6,12 +6,12 @@ const require = createRequire(import.meta.url);
 const GithubSlugger = require('github-slugger');
 const { REPO_ROOT, allPages } = require('../../pages.cjs');
 
-// Images a page shows from elsewhere in the repository (devcenter/images/): the Markdown twins link them under this
+// Images a page shows from elsewhere in the repository (none today): the Markdown twins link them under this
 // site path, and scripts/llms.mjs copies them there.
 export const ASSET_DIR = 'md-assets';
 const IMAGE = /\.(?:png|jpe?g|gif|svg|webp)$/i;
 
-// The repository-relative path of an image a page links to (`../../devcenter/images/x.png`), or null.
+// The repository-relative path of an image a page links to (`../images/x.png`), or null.
 export function repoImage(target, page) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('/') || !IMAGE.test(target.split('#')[0])) return null;
   const full = normalize(join(dirname(page.source), target.split('#')[0]));
@@ -112,7 +112,7 @@ export async function readPages() {
 
 // Rewrites the links of a page's Markdown for a reader outside the site: links to other published pages (relative
 // `.md` paths, or site paths like `/tools/`) and in-page anchors become absolute URLs of the pages'
-// Markdown twins (`https://…/platform-mcp-docs/setup.md#requirements`). Code is left as it is.
+// Markdown twins (`https://…/platform-mcp-docs/security.md#restricting-a-connection-to-one-workspace`). Code is left as it is.
 export function absoluteLinks(text, page, pages, siteUrl) {
   const twin = (route) => `${siteUrl}${route === '/' ? '/index' : route.replace(/\/$/, '')}.md`;
   const bySource = new Map(pages.map((p) => [p.source, p]));

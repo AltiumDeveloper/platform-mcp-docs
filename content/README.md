@@ -4,8 +4,10 @@ The pages of the reference site, `https://docs.developer.altium.com/platform-mcp
 every merge to `main`. A file here is published only when `website/pages.cjs` lists it, so this README is not.
 
 Everything that changes with a release belongs here: tool names and behavior, sample prompts, guides, client detail,
-troubleshooting, the glossary and the changelog. The stable introduction and quick start belong in
-[`devcenter/`](../devcenter/README.md); a fact lives in one of the two, and the other links to it.
+troubleshooting, the glossary and the changelog. The introduction and the quick start are the
+[overview](https://www.altium.com/documentation/altium-developer-center/altium-365/mcp) and the [Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp) on Altium Developer Center, maintained on the portal; a fact lives in
+one of the two places, and the other links to it. The home page keeps a short introduction and links both. Setup for
+every client, choosing a workspace and updates are in the Quick Start.
 
 ## Rules
 
@@ -14,11 +16,15 @@ troubleshooting, the glossary and the changelog. The stable introduction and qui
   exception is the home page, `index.mdx`, which uses the theme's `hero-actions` and `bc-grid` markup.
 - **A new page is added to `website/pages.cjs`,** in its section, and its route to `PUBLISHED_ROUTES` in
   `website/test/site.test.mjs`. A link to an unlisted page fails the build.
-- **Page URLs never change.** The Developer Center pages link to them. Add routes; don't rename or remove them.
+- **Routes the Developer Center links to never change** (`DEVELOPER_CENTER_INBOUND` in `website/pages.cjs`, checked
+  by `npm run build`). Remove any other route together with its `PUBLISHED_ROUTES` entry.
 - **Links** between pages are relative `.md` links (`./tools/schematic.md#schematic-images`). Links to the Developer
-  Center use the URLs in `DEVELOPER_CENTER` in `website/pages.cjs`; a test enforces it.
-- **Anchors** are GitHub's slugs (`## Choosing a workspace` is `#choosing-a-workspace`). The build fails on a broken
-  link or anchor. Renaming a heading that a Developer Center page links to means updating that page in the same change.
+  Center use the URLs in `DEVELOPER_CENTER` in `website/pages.cjs`, without a `#fragment` (the portal renders these
+  pages without heading anchors); a test enforces it.
+- **Anchors** are GitHub's slugs (`## Restricting a connection to one workspace` is
+  `#restricting-a-connection-to-one-workspace`). The build fails on a broken link or anchor, including the ones the
+  Developer Center pages link to (that one, in `security.md`).
+  Renaming such a heading means updating the portal page too.
 - **Tool pages follow the [`update-tool-docs`](../.agents/skills/update-tool-docs/SKILL.md) skill,** whether a person
   or an agent edits them. `npm test` checks the tool tables against [`tools/`](../tools/README.md).
 - **Unknowns, unconfirmed behavior and placeholder URLs** go to `docs/OPEN-ISSUES.md`, never into page text.

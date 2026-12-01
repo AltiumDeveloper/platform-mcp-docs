@@ -1,25 +1,23 @@
 # Altium 365 MCP Server
 
 The **Altium 365 MCP Server** lets an AI assistant, such as Claude, read and act on the projects in your Altium 365
-workspace. It runs in Altium's cloud, so there is nothing to install: you add one URL to your AI client and sign in
-with your Altium account.
+workspace.
 
-Without it, an AI chat knows nothing about your designs. With it, you can ask:
+Without it, an AI chat knows nothing about your designs. With it, you ask in plain language and the assistant answers
+from the design data stored in your workspace: which projects changed this week and what changed in each, what is
+connected to a net and where it sits on the schematic, what changed between two revisions, and which
+comment threads are still open, with a suggested reply to each. It reads committed revisions, so every answer is about
+the design as your team sees it. It runs in Altium's cloud, so there is nothing to install: you add one URL to your AI
+client, sign in with your Altium account, and every call runs with your own Altium 365 permissions.
 
-> *"Which projects in my workspace changed this week, and what changed in each?"*
->
-> *"What is connected to the RESET net on the main board? Show me where it is on the schematic."*
->
-> *"List the open comment threads on the main board and suggest a reply to each."*
-
-and the assistant answers from the design data stored in your workspace.
-
-**MCP** stands for *Model Context Protocol*, an open standard for connecting applications to AI assistants. You do not
-need to understand the protocol to use the server.
+The [overview](https://www.altium.com/documentation/altium-developer-center/altium-365/mcp) on Altium Developer Center
+has the full picture, including what it does not do yet, and the
+[Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp) connects Claude and
+gets you to your first questions. This site is the reference: every tool, sample prompts and the guides.
 
 <div className="hero-actions">
 
-[Getting started](./setup.md)
+[Quick start](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp)
 [Try it now](./sample-prompts.md)
 [Tool reference](./tools/index.md)
 

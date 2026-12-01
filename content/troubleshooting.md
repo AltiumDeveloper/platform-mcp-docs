@@ -4,7 +4,7 @@
 
 | Symptom | What to do |
 | --- | --- |
-| The client says it cannot connect, or never shows a sign-in page | Check the URL is exactly `https://mcp.altium.com`, with no path. Check that the client supports remote MCP servers with sign-in, as described in [Other clients](./setup.md#other-clients). |
+| The client says it cannot connect, or never shows a sign-in page | Check the URL is exactly `https://mcp.altium.com`, with no path. Check that the client supports remote MCP servers with sign-in, as described in the [Quick Start](https://www.altium.com/documentation/altium-developer-center/quick-starts/365-mcp). |
 | The client reports a registration error, such as *does not support dynamic client registration* | The client tried dynamic client registration, which Altium's sign-in service does not offer. In Claude, edit the connector and set **OAuth client** to **Use Claude's published identity (Recommended)**. In other clients, use a version that supports client ID metadata documents. |
 | The tools stopped working after a while | The sign-in may have expired or been revoked. Sign in again from your client's connector or MCP server settings; in Claude Code, run `/mcp`. |
 | No Altium tools are listed | Make sure the connector or server is enabled for this conversation. In Claude, open the **+** menu, hover over **Connectors** and switch Altium 365 on. |
