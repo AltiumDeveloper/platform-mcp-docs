@@ -16,14 +16,14 @@ every client, choosing a workspace and updates are in the Quick Start.
   exception is the home page, `index.mdx`, which uses the theme's `hero-actions` and `bc-grid` markup.
 - **A new page is added to `website/pages.cjs`,** in its section, and its route to `PUBLISHED_ROUTES` in
   `website/test/site.test.mjs`. A link to an unlisted page fails the build.
-- **Page URLs never change.** The Developer Center pages link to them (`DEVELOPER_CENTER_INBOUND` in
-  `website/pages.cjs`, checked by `npm run build`). Add routes; don't rename or remove them.
+- **Routes the Developer Center links to never change** (`DEVELOPER_CENTER_INBOUND` in `website/pages.cjs`, checked
+  by `npm run build`). Remove any other route together with its `PUBLISHED_ROUTES` entry.
 - **Links** between pages are relative `.md` links (`./tools/schematic.md#schematic-images`). Links to the Developer
   Center use the URLs in `DEVELOPER_CENTER` in `website/pages.cjs`, without a `#fragment` (the portal renders these
   pages without heading anchors); a test enforces it.
-- **Anchors** are GitHub's slugs (`## Choosing a workspace` is `#choosing-a-workspace`). The build fails on a broken
-  link or anchor, including the ones the Developer Center pages link to
-  (`#restricting-a-connection-to-one-workspace` in `security.md`).
+- **Anchors** are GitHub's slugs (`## Restricting a connection to one workspace` is
+  `#restricting-a-connection-to-one-workspace`). The build fails on a broken link or anchor, including the ones the
+  Developer Center pages link to (that one, in `security.md`).
   Renaming such a heading means updating the portal page too.
 - **Tool pages follow the [`update-tool-docs`](../.agents/skills/update-tool-docs/SKILL.md) skill,** whether a person
   or an agent edits them. `npm test` checks the tool tables against [`tools/`](../tools/README.md).

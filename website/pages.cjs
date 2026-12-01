@@ -6,8 +6,8 @@
 // Titles come from each file's `# H1`; everything else Docusaurus needs is here and injected at build time
 // (`frontMatterFor` → markdown.parseFrontMatter in docusaurus.config.js).
 //
-// Page URLs never change once published: the Developer Center pages link to them by absolute URL
-// (DEVELOPER_CENTER_INBOUND), and test/site.test.mjs pins the list.
+// The routes the Developer Center pages link to by absolute URL (DEVELOPER_CENTER_INBOUND) never change;
+// test/site.test.mjs pins the list of published routes, so removing any other route means removing its entry there too.
 const path = require('node:path');
 
 const REPO_ROOT = path.resolve(__dirname, '..');
